@@ -45,7 +45,7 @@ const CHECKS: Check[] = [
   {
     name: "Port 3000 exposed",
     run: (cwd) => {
-      const files = ["Dockerfile", "Dockerfile.web", "Dockerfile.api", "Dockerfile.worker"];
+      const files = ["Dockerfile", "Dockerfile.web"];
       for (const f of files) {
         if (fileContains(cwd, f, "3000")) {
           return { pass: true, message: `Port 3000 referenced in ${f}` };
@@ -53,8 +53,8 @@ const CHECKS: Check[] = [
       }
       return {
         pass: false,
-        message: "Port 3000 not found in any Dockerfile",
-        hint: "Add EXPOSE 3000 and ensure your app listens on port 3000.",
+        message: "Port 3000 not found in the web Dockerfile",
+        hint: "Ensure the web service listens on port 3000. Worker services should use their configured internal port.",
       };
     },
   },

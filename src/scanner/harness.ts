@@ -107,13 +107,12 @@ export function detectHarnessServiceMode(cwd?: string): HarnessServiceMode {
   const candidates = [
     "Dockerfile",
     "Dockerfile.web",
-    "Dockerfile.api",
     "Dockerfile.worker",
   ];
   const found = candidates.filter((f) => fileExists(dir, f));
   const hasMulti =
     found.includes("Dockerfile.web") &&
-    found.includes("Dockerfile.api");
+    found.includes("Dockerfile.worker");
 
   return { hasMultiDockerfile: hasMulti, dockerfiles: found };
 }
