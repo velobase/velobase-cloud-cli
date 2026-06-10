@@ -245,6 +245,46 @@ export interface EnvApplyResponse {
   deploymentId: string;
 }
 
+// ── Database Access ──
+
+export type DbAccessMode = "read" | "write";
+
+export interface DbAccessResult {
+  target: "postgres" | "redis";
+  mode: DbAccessMode;
+  command: string;
+  output: string;
+  truncated: boolean;
+  outputBytes: number;
+  durationMs: number;
+}
+
+export interface DbAccessLimits {
+  enabled: boolean;
+  postgres: {
+    maxSqlBytes: number;
+    allowedRead: string[];
+    allowedWrite: string[];
+    writeRequiresReason: boolean;
+    updateDeleteRequireWhere: boolean;
+  };
+  redis: {
+    maxArgs: number;
+    maxArgBytes: number;
+    allowedRead: string[];
+    allowedWrite: string[];
+    blocked: string[];
+    writeRequiresReason: boolean;
+  };
+  rateLimits: {
+    read: { perMinute: number; perDay: number };
+    write: { perMinute: number; perDay: number };
+  };
+  output: {
+    maxBytes: number;
+  };
+}
+
 // ── Errors ──
 
 export interface ApiErrorResponse {

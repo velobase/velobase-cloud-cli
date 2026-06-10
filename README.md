@@ -53,6 +53,11 @@ git push origin main
 | `env list` | List environment variables |
 | `env set <key> <value>` | Set an environment variable |
 | `env delete <key>` | Delete an environment variable |
+| `db pg query <sql>` | Run a read-only PostgreSQL query |
+| `db pg exec <sql>` | Run a limited PostgreSQL write with `--reason --yes` |
+| `db redis get <key>` | Read a Redis key |
+| `db redis set <key> <value>` | Set a Redis key with `--reason --yes` |
+| `db limits` | Show live database access limits |
 | `config set <key> <value>` | Set CLI configuration |
 | `config show` | Show current configuration |
 
@@ -65,6 +70,8 @@ git push origin main
 3. `velobase-cloud doctor` runs 7 local checks: Dockerfile, port 3000, /healthz, DB migration, workflow, secrets, env validation.
 
 4. After `git push`, GitHub Actions builds the Docker image, pushes to ACR, and triggers deployment via the Velobase Deploy API.
+
+5. For emergency debugging, `velobase-cloud db ...` can run allow-listed PostgreSQL and Redis commands through the Cloud API. It does not expose database credentials; writes require `--reason` and `--yes` and are rate-limited and audited by Cloud.
 
 ## Configuration
 

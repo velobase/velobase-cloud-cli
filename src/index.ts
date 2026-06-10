@@ -10,6 +10,7 @@ import { logsCommand } from "./commands/logs.js";
 import { doctorCommand } from "./commands/doctor.js";
 import { deployCommand } from "./commands/deploy.js";
 import { envCommand } from "./commands/env.js";
+import { dbCommand } from "./commands/db.js";
 import { configCommand } from "./commands/config.js";
 import { billingCommand } from "./commands/billing.js";
 
@@ -31,6 +32,7 @@ program.addCommand(logsCommand);
 program.addCommand(doctorCommand);
 program.addCommand(deployCommand);
 program.addCommand(envCommand);
+program.addCommand(dbCommand);
 program.addCommand(configCommand);
 program.addCommand(billingCommand);
 
